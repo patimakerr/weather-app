@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Прогноз погоды на сегодня и два следующих дня">
+  <title>Погода</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <h1 class="logo">Погода</h1>
+      <div class="header__actions">
+        <button id="refresh-btn" class="btn btn--ghost" type="button">⟳ Обновить</button>
+        <button id="add-city-btn" class="btn btn--primary" type="button">+ Город</button>
+      </div>
+    </div>
+  </header>
+ 
+  <main class="container main">
+    <nav id="tabs" class="tabs" aria-label="Мои города"></nav>
+    <section id="weather" class="weather" aria-live="polite"></section>
+  </main>
+ 
+</body>
+</html>
