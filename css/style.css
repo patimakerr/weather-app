@@ -457,3 +457,62 @@ body {
   padding: 8px 14px;
   color: var(--muted);
 }
+
+/*Адаптивность*/
+@media (max-width: 720px) {
+  .days {
+    grid-template-columns: 1fr;
+  }
+ 
+  .day {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "name icon temps"
+      "date desc rain";
+    align-items: center;
+    column-gap: 12px;
+    text-align: left;
+  }
+ 
+  .day__name { grid-area: name; }
+  .day__date { grid-area: date; }
+  .day__icon { grid-area: icon; font-size: 2rem; }
+  .day__desc { grid-area: desc; font-size: 0.9rem; }
+  .day__temps { grid-area: temps; text-align: right; }
+  .day__rain { grid-area: rain; text-align: right; }
+}
+ 
+@media (max-width: 560px) {
+  .logo {
+    font-size: 1.3rem;
+  }
+ 
+  .btn {
+    padding: 9px 14px;
+  }
+ 
+  .card {
+    padding: 18px;
+  }
+ 
+  .current {
+    grid-template-columns: 1fr;
+  }
+ 
+  .current__icon,
+  .current__temp {
+    font-size: 3rem;
+  }
+ 
+  .day {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name temps"
+      "date rain"
+      "icon desc";
+  }
+ 
+  .day__icon { justify-self: start; }
+  .day__desc { text-align: right; }
+}
