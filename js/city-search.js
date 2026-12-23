@@ -83,20 +83,24 @@ export function initCitySearch({ form, input, list, errorElement, submitButton, 
     }
   }
  
+  function normalize(text) {
+    return text.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  }
+ 
   async function findExactCity(query) {
-    if (selectedCity && selectedCity.name === query) {
+    if (selectedCity && normalize(selectedCity.name) === normalize(query)) {
       return selectedCity;
     }
  
     const results = await searchCities(query);
-    return results.find((city) => city.name.toLowerCase() === query.toLowerCase()) ?? null;
+    return results.find((city) => normalize(city.name) === normalize(query)) ?? null;
   }
  
   async function handleSubmit(event) {
     event.preventDefault();
     hideSuggestions();
  
-    const query = input.value.trim();
+    const query = input.value.replace(/\s+/g, ' ').trim();
     if (!query) {
       showError('Введите название города');
       return;
