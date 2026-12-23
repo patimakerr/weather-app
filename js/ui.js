@@ -150,3 +150,34 @@ export function renderWeather(container, location, data) {
     createElement('div', { className: 'days' }, days),
   );
 }
+
+/*Выпадающий список городов*/
+ 
+export function renderSuggestions(list, { status, cities = [], activeIndex = -1, onPick }) {
+  let items;
+ 
+  if (status === 'loading') {
+    items = [createElement('li', { className: 'suggestions__info', text: 'Ищем города…' })];
+  } else if (status === 'error') {
+    items = [createElement('li', { className: 'suggestions__info', text: 'Не удалось загрузить список городов' })];
+  } else if (cities.length === 0) {
+    items = [createElement('li', { className: 'suggestions__info', text: 'Город не найден' })];
+  } else {
+    items = cities.map((city, index) => createElement('li', {
+      className: 'suggestions__item',
+      attrs: { role: 'option', 'aria-selected': String(index === activeIndex) },
+      on: {
+        mousedown: (event) => {
+          event.preventDefault();
+          onPick(city);
+        },
+      },
+    }, [
+      createElement('span', { className: 'suggestions__name', text: city.name }),
+      createElement('span', { className: 'suggestions__region', text: city.region }),
+    ]));
+  }
+ 
+  list.replaceChildren(...items);
+  list.hidden = false;
+}
