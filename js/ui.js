@@ -52,6 +52,7 @@ export function renderTabs(container, locations, activeId, { onSelect, onRemove 
   });
  
   container.replaceChildren(...tabs);
+  container.querySelector('.tab--active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
  
 /*Состояния: загрузка, ошибка, пусто*/
@@ -68,7 +69,7 @@ export function renderLoading(container, text = 'Загружаем прогно
 export function renderError(container, message, onRetry) {
   container.replaceChildren(
     createElement('div', { className: 'card state state--error' }, [
-      createElement('div', { className: 'state__icon', text: '⚠️' }),
+      createElement('div', { className: 'state__icon', text: 'Ошибка' }),
       createElement('h2', { className: 'state__title', text: 'Не удалось загрузить прогноз' }),
       createElement('p', { className: 'state__text', text: message }),
       createElement('button', {
