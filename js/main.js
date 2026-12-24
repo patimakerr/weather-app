@@ -38,7 +38,7 @@ function updateControls() {
  
 function updateTabs() {
   renderTabs(elements.tabs, state.locations, state.activeId, {
-    onSelect: selectLocation,
+    onSelect: handleTabClick,
     onRemove: removeLocation,
   });
   updateControls();
@@ -76,6 +76,11 @@ async function loadWeather() {
 }
  
 /*Работа со списком городов*/
+
+function handleTabClick(id) {
+  if (id === state.activeId) return;
+  selectLocation(id);
+}
  
 function selectLocation(id) {
   state.activeId = id;
