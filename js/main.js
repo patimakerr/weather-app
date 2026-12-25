@@ -56,6 +56,7 @@ async function loadWeather() {
  
   const requestId = ++lastRequestId;
   elements.refreshButton.disabled = true;
+  elements.refreshButton.textContent = 'Обновляем…';
   renderLoading(elements.weather);
  
   try {
@@ -71,6 +72,7 @@ async function loadWeather() {
   } finally {
     if (requestId === lastRequestId) {
       elements.refreshButton.disabled = false;
+      elements.refreshButton.textContent = 'Обновить';
     }
   }
 }
