@@ -1,5 +1,6 @@
 import { createElement } from './dom.js';
 import { describeWeather } from './weather-codes.js';
+import { formatTemp, formatDayName, formatDate } from './format.js';
  
 /*Вспомогательные функции форматирования*/
  
