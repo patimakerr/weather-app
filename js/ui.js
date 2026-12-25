@@ -1,9 +1,7 @@
 import { createElement } from './dom.js';
 import { describeWeather } from './weather-codes.js';
 import { formatTemp, formatDayName, formatDate } from './format.js';
- 
-/*Вспомогательные функции форматирования*/
- 
+  
 function formatTemp(value) {
   const rounded = Math.round(value);
   if (rounded === 0) return '0°';
@@ -25,8 +23,7 @@ function formatDate(dateString) {
   const date = new Date(`${dateString}T00:00`);
   return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
 }
- 
-/*Вкладки городов*/
+
  
 export function renderTabs(container, locations, activeId, { onSelect, onRemove }) {
   const tabs = locations.map((location) => {
@@ -55,8 +52,6 @@ export function renderTabs(container, locations, activeId, { onSelect, onRemove 
   container.replaceChildren(...tabs);
   container.querySelector('.tab--active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
- 
-/*Состояния: загрузка, ошибка, пусто*/
  
 export function renderLoading(container, text = 'Загружаем прогноз погоды…') {
   container.replaceChildren(
@@ -98,8 +93,6 @@ export function renderEmpty(container, onAdd) {
     ]),
   );
 }
- 
-/*Прогноз погоды */
  
 function createCurrentCard(location, current) {
   const weather = describeWeather(current.weather_code);
@@ -153,7 +146,6 @@ export function renderWeather(container, location, data) {
   );
 }
 
-/*Выпадающий список городов*/
  
 export function renderSuggestions(list, { status, cities = [], activeIndex = -1, onPick }) {
   let items;

@@ -1,7 +1,3 @@
-/**
- * Расшифровка погодных кодов WMO, которые возвращает Open-Meteo.
- * https://open-meteo.com/en/docs
- */
 const WEATHER_CODES = {
   0: ['Ясно'],
   1: ['Преимущественно ясно'],

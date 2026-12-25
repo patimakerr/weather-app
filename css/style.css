@@ -1,4 +1,3 @@
-/* Переменные и базовые стили */
 :root {
   --bg-top: #4f8fe6;
   --bg-bottom: #9cc9fb;
@@ -33,8 +32,7 @@ body {
   margin: 0 auto;
   padding: 0 16px;
 }
- 
-/* Кнопки */
+
 .btn {
   border: none;
   border-radius: 999px;
@@ -75,7 +73,6 @@ body {
   outline-offset: 2px;
 }
 
-/* Шапка */
 .header {
   padding: 20px 0;
 }
@@ -103,7 +100,6 @@ body {
   padding-bottom: 40px;
 }
 
-/* Вкладки городов */
 .tabs {
   display: flex;
   gap: 8px;
@@ -158,8 +154,7 @@ body {
 .tab__remove:hover {
   opacity: 1;
 }
- 
-/* Карточки погоды */
+
 .weather {
   display: grid;
   gap: 16px;
@@ -276,8 +271,7 @@ body {
   font-weight: 400;
   color: var(--muted);
 }
- 
-/* Состояния: загрузка / ошибка / пусто */
+
 .state {
   display: flex;
   flex-direction: column;
@@ -320,7 +314,6 @@ body {
   }
 }
 
-/* Модальное окно */
 .modal {
   position: fixed;
   inset: 0;
@@ -377,8 +370,7 @@ body.modal-open {
   margin: 0 0 16px;
   color: var(--muted);
 }
- 
-/* Форма и выпадающий список */
+
 .city-form {
   display: flex;
   flex-direction: column;
@@ -468,7 +460,6 @@ body.modal-open {
   color: var(--muted);
 }
 
-/*Адаптивность*/
 @media (max-width: 720px) {
   .days {
     grid-template-columns: 1fr;

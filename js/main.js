@@ -76,8 +76,7 @@ async function loadWeather() {
     }
   }
 }
- 
-/*Работа со списком городов*/
+
 
 function handleTabClick(id) {
   if (id === state.activeId) return;
@@ -124,8 +123,7 @@ function removeLocation(id) {
     modal.open({ text: 'Добавьте город, чтобы увидеть прогноз погоды.', required: true });
   }
 }
- 
-/*Модальное окно и форма*/
+
  
 const citySearch = initCitySearch({
   form: elements.form,
@@ -143,8 +141,7 @@ const modal = createModal(elements.modal, {
   },
   onClose: () => citySearch.reset(),
 });
- 
-/*Геолокация при первом запуске*/
+
  
 async function detectLocation() {
   renderLoading(elements.weather, 'Определяем ваше местоположение…');
