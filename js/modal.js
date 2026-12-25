@@ -7,11 +7,13 @@ export function createModal(modalElement, { onOpen, onClose } = {}) {
     textElement.textContent = text;
     modalElement.classList.toggle('modal--required', required);
     modalElement.hidden = false;
+    document.body.classList.add('modal-open');
     onOpen?.();
   }
  
   function close() {
     modalElement.hidden = true;
+    document.body.classList.remove('modal-open');
     isRequired = false;
     onClose?.();
   }
