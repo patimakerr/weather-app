@@ -1,3 +1,4 @@
+export function createElement(tag, options = {}, children = []) {
   const element = document.createElement(tag);
   const { className, text, attrs, on } = options;
  
