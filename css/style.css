@@ -67,7 +67,14 @@ body {
 .btn--ghost:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.4);
 }
- 
+.btn:focus-visible,
+.tab__btn:focus-visible,
+.tab__remove:focus-visible,
+.modal__close:focus-visible {
+  outline: 3px solid #ffc83d;
+  outline-offset: 2px;
+}
+
 /* Шапка */
 .header {
   padding: 20px 0;
