@@ -1,29 +1,6 @@
 import { createElement } from './dom.js';
 import { describeWeather } from './weather-codes.js';
 import { formatTemp, formatDayName, formatDate } from './format.js';
-  
-function formatTemp(value) {
-  const rounded = Math.round(value);
-  if (rounded === 0) return '0°';
-  return `${rounded > 0 ? '+' : ''}${rounded}°`;
-}
- 
-function capitalize(text) {
-  return text.charAt(0).toUpperCase() + text.slice(1);
-}
- 
-function formatDayName(dateString, index) {
-  if (index === 0) return 'Сегодня';
-  if (index === 1) return 'Завтра';
-  const date = new Date(`${dateString}T00:00`);
-  return capitalize(date.toLocaleDateString('ru-RU', { weekday: 'long' }));
-}
- 
-function formatDate(dateString) {
-  const date = new Date(`${dateString}T00:00`);
-  return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
-}
-
  
 export function renderTabs(container, locations, activeId, { onSelect, onRemove }) {
   const tabs = locations.map((location) => {
@@ -31,7 +8,7 @@ export function renderTabs(container, locations, activeId, { onSelect, onRemove 
  
     const selectButton = createElement('button', {
       className: 'tab__btn',
-      text: location.isCurrent ? `📍 ${location.name}` : location.name,
+      text: location.isCurrent ? `${location.name}` : location.name,
       attrs: { type: 'button', 'aria-pressed': String(isActive) },
       on: { click: () => onSelect(location.id) },
     });
@@ -145,7 +122,6 @@ export function renderWeather(container, location, data) {
     createElement('div', { className: 'days' }, days),
   );
 }
-
  
 export function renderSuggestions(list, { status, cities = [], activeIndex = -1, onPick }) {
   let items;
